@@ -67,9 +67,6 @@ sysupdate() {
     _check_step tlmgr "Update TeX Live packages" \
         tlmgr update --all || return
 
-    _check_step rustup "Update Rust toolchains" \
-        rustup update || return
-
     _check_step juliaup "Update Julia versions" \
         juliaup update || return
 
@@ -116,9 +113,6 @@ export STARSHIP_CONFIG=$HOME/.config/starship/starship.toml
 # julia
 export JULIA_NUM_THREADS=auto,auto
 export PATH=$PATH:~/.julia/bin
-
-# rust
-export PATH=$PATH:~/.cargo/bin
 
 # texlive
 TEXLIVE=$HOME/texlive/2026
