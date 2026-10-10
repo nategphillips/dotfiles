@@ -10,8 +10,8 @@ alias ls='ls --color=auto'
 alias grep='grep --color=auto'
 
 # shortcuts
-alias la='ls -la'
-alias ll='ls -l'
+alias la='ls -lah'
+alias ll='ls -lh'
 alias cls='clear'
 alias ff='fastfetch'
 alias tm='tmux new -s vibecoding'
