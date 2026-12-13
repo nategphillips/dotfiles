@@ -2,21 +2,21 @@
 # ~/.bashrc
 #
 
-# if not running interactively, don't do anything
+# If not running interactively, don't do anything.
 [[ $- != *i* ]] && return
 
-# coloring
+# Coloring.
 alias ls='ls --color=auto'
 alias grep='grep --color=auto'
 
-# shortcuts
+# Shortcuts.
 alias la='ls -lah'
 alias ll='ls -lh'
 alias cls='clear'
 alias ff='fastfetch'
 alias tm='tmux new -s vibecoding'
 
-# safety nets
+# Safety nets.
 alias rm='rm -i'
 alias mv='mv -i'
 alias cp='cp -i'
@@ -25,12 +25,12 @@ alias chown='chown --preserve-root'
 alias chmod='chmod --preserve-root'
 alias chgrp='chgrp --preserve-root'
 
-# check whether a command exists
+# Check whether a command exists.
 _have() {
     command -v "$1" >/dev/null 2>&1
 }
 
-# print a step and run it
+# Print a step and run it.
 _step() {
     local desc="$1"
     shift
@@ -43,7 +43,7 @@ _step() {
     "$@"
 }
 
-# run a step only if the program exists
+# Run a step only if the program exists.
 _check_step() {
     local prog="$1"
     local desc="$2"
@@ -56,7 +56,7 @@ _check_step() {
     fi
 }
 
-# update system
+# Update system.
 sysupdate() {
     _check_step yay "Update pacman/AUR packages" \
         yay -Syu || return
@@ -70,10 +70,13 @@ sysupdate() {
     _check_step juliaup "Update Julia versions" \
         juliaup update || return
 
+    _check_step julia "Update Julia Apps" \
+        julia -e "using Pkg; Pkg.update(); Pkg.Apps.update(); Pkg.gc()" || return
+
     printf '\n\033[1;32m==> sysupdate complete\033[0m\n'
 }
 
-# clean system
+# Clean system.
 sysclean() {
     local cache_dir="${XDG_CACHE_HOME:-$HOME/.cache}"
 
@@ -100,15 +103,20 @@ sysclean() {
     printf '\n\033[1;32m==> sysclean complete\033[0m\n'
 }
 
-# browse manpages with vim
+# Set default terminal.
+export TERMINAL="alacritty"
+
+# Browse manpages with Neovim.
 export MANPAGER='nvim +Man!'
 
-# persistent ssh
+# Persistent SSH.
 eval "$(keychain -q --eval ~/.ssh/id_ed25519)"
 
 # starship
 eval "$(starship init bash)"
-export STARSHIP_CONFIG=$HOME/.config/starship/starship.toml
+
+# uv
+export PATH=$PATH:~/.local/share/../bin
 
 # julia
 export JULIA_NUM_THREADS=auto,auto

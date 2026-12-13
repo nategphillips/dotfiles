@@ -12,7 +12,7 @@ return {
         local function send_current_file()
             -- reference relative path to allow calling files from a subdirectory like /src
             local file = vim.fn.expand("%:.")
-            iron.send(nil, { string.format('include("%s")\n', file) })
+            iron.send(nil, { string.format('include("%s"); main()\n', file) })
         end
 
         iron.setup {
