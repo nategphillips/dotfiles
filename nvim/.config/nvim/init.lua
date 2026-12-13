@@ -64,7 +64,7 @@ vim.keymap.set('t', "<C-_>", [[<C-\><C-n>:q<CR>]], { silent = true })
 -- Remap <C-c> to trigger the InsertLeave command.
 vim.keymap.set({ 'i', 'n', 'v' }, "<C-c>", "<Esc>")
 -- Toggle word wrapping.
-vim.keymap.set('n', '<leader>ww', ':set wrap!<CR>', { silent = true })
+vim.keymap.set('n', "<leader>ww", ":set wrap!<CR>", { silent = true })
 -- Open the diagnostic message under the cursorline.
 vim.keymap.set('n', "<leader>dd", "<cmd>lua vim.diagnostic.open_float()<CR>", { silent = true })
 
@@ -81,6 +81,13 @@ vim.api.nvim_create_autocmd("FileType", {
     pattern = "tex",
     callback = function()
         vim.opt_local.conceallevel = 2
+    end,
+})
+
+vim.api.nvim_create_autocmd("UIEnter", {
+    desc = "Sync clipboard between the OS and Neovim.",
+    callback = function()
+        vim.o.clipboard = "unnamedplus"
     end,
 })
 
