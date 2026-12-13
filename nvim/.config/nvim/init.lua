@@ -1,27 +1,26 @@
--- basics
-vim.o.number = true         -- line numbers
-vim.o.relativenumber = true -- relative line numbers
-vim.o.cursorline = true     -- highlight the line and line number the cursor is on
-vim.o.scrolloff = 5         -- minimum number of lines before scrolling up and down
-vim.o.sidescrolloff = 10    -- minimum number of lines before scrolling left and right
-vim.o.mouse = 'a'           -- enable mouse
-vim.o.encoding = "UTF-8"    -- set UTF-8 encoding
-vim.o.conceallevel = 0      -- don't conceal text (except in .tex files, see the autocommand below)
-vim.o.spell = true          -- enable spell checking
-vim.o.spelllang = "en_us"   -- set spelling locale
+-- Basics
+vim.o.number = true         -- Enable line numbers.
+vim.o.relativenumber = true -- Enable relative line numbers.
+vim.o.cursorline = true     -- Highlight the line and line number the cursor is on.
+vim.o.scrolloff = 5         -- Set minimum number of lines before scrolling up and down.
+vim.o.sidescrolloff = 10    -- Set minimum number of lines before scrolling left and right.
+vim.o.mouse = 'a'           -- Enable mouse support for all modes.
+vim.o.encoding = "utf-8"    -- Set UTF-8 encoding (default).
+vim.o.conceallevel = 0      -- Don't conceal text (default).
+vim.o.spell = true          -- Enable spell checking.
+vim.o.spelllang = "en_us"   -- Set spelling locale to the US.
 
--- cursor
--- default [options](https://neovim.io/doc/user/options.html#'guicursor') except blink in normal mode
+-- Cursor
+-- This is the same as the default option, just with blinking added in normal mode.
 vim.o.guicursor = "n-v-c-sm:block,i-ci-ve:ver25,r-cr-o:hor20,t-n:block-blinkon500-blinkoff500-TermCursor"
 
--- diagnostics
-vim.o.signcolumn = "auto"                           -- enable the sign column only when necessary
-vim.keymap.set({ 'i', 'n', 'v' }, "<C-c>", "<Esc>") -- make <C-c> trigger the InsertLeave command
+-- Diagnostics
+vim.o.signcolumn = "auto"     -- Enable the sign column only when necessary (default).
 vim.diagnostic.config({
-    virtual_text = true,                            -- enable virtual text popups for LSP warnings, etc.
-    update_in_insert = false,                       -- don't update diagnostics while in insert mode
-    underline = true,                               -- underline code where warnings appear
-    severity_sort = true,                           -- sort popups by severity
+    virtual_text = true,      -- Enable virtual text popups for LSP warnings, etc.
+    update_in_insert = false, -- Don't update diagnostics while in insert mode.
+    underline = true,         -- Underline code where warnings appear.
+    severity_sort = true,     -- Sort popups by severity.
     signs = {
         text = {
             [vim.diagnostic.severity.ERROR] = '',
@@ -32,63 +31,58 @@ vim.diagnostic.config({
     }
 })
 
--- leader keys
-vim.g.mapleader = ' '      -- global leader key
-vim.g.maplocalleader = ' ' -- local (to a buffer) leader key
+-- Leader keys
+vim.g.mapleader = ' '      -- Set global leader key.
+vim.g.maplocalleader = ' ' -- Set local (to a buffer) leader key.
 
--- indentation
-vim.o.expandtab = true   -- expand tabs to spaces
-vim.o.tabstop = 4        -- set width of tabs
-vim.o.shiftwidth = 4     -- number of spaces to use for autoindent
-vim.o.softtabstop = 4    -- number of spaces that tab counts for
-vim.o.smartindent = true -- smart autoindenting when starting a new line
-vim.o.autoindent = true  -- copy indent from current line when starting a new line
+-- Indentation
+vim.o.expandtab = true   -- Expand tabs to spaces.
+vim.o.tabstop = 4        -- Set width of tabs.
+vim.o.shiftwidth = 4     -- Number of spaces to use for autoindent.
+vim.o.softtabstop = 4    -- Number of spaces that tab counts for.
+vim.o.smartindent = true -- Smart autoindenting when starting a new line.
+vim.o.autoindent = true  -- Copy indent from current line when starting a new line (default).
+vim.o.list = true        -- Show <tab> and trailing spaces.
 
--- search
-vim.o.ignorecase = true -- ignore case when searching
-vim.o.smartcase = true  -- if search contains a capital, don't ignore case
+-- Search
+vim.o.ignorecase = true -- Ignore case when searching.
+vim.o.smartcase = true  -- If search contains a capital, don't ignore case.
 
--- visual
-vim.o.termguicolors = true -- ensure 24-bit color
-vim.o.colorcolumn = "100"  -- set ruler at 100 characters
+-- Visual
+vim.o.termguicolors = true -- Ensure 24-bit color in the TUI.
+vim.o.colorcolumn = "100"  -- Set a visual ruler at 100 characters.
 
--- files
-vim.o.undofile = true -- enable persistant undo history for each file
+-- Files
+vim.o.undofile = true -- Enable persistent undo history for each file.
+vim.o.confirm = true  -- Confirm before exiting a file without saving.
 
--- exit terminal mode easier
-vim.keymap.set('t', "<C-/>", [[<C-\><C-n>:q<CR>]], { noremap = true, silent = true })
--- tmux and windows terminal compatible mode, since <c-/> gets interpreted as <c-_>
-vim.keymap.set('t', "<C-_>", [[<C-\><C-n>:q<CR>]], { noremap = true, silent = true })
+-- Keymaps
+-- Exit terminal mode with the same keybind as entering.
+vim.keymap.set('t', "<C-/>", [[<C-\><C-n>:q<CR>]], { silent = true })
+-- Create a tmux and Windows Terminal compatible mode, since <C-/> gets interpreted as <C-_>.
+vim.keymap.set('t', "<C-_>", [[<C-\><C-n>:q<CR>]], { silent = true })
+-- Remap <C-c> to trigger the InsertLeave command.
+vim.keymap.set({ 'i', 'n', 'v' }, "<C-c>", "<Esc>")
+-- Toggle word wrapping.
+vim.keymap.set('n', '<leader>ww', ':set wrap!<CR>', { silent = true })
+-- Open the diagnostic message under the cursorline.
+vim.keymap.set('n', "<leader>dd", "<cmd>lua vim.diagnostic.open_float()<CR>", { silent = true })
 
--- don't exit visual mode after indenting
-vim.keymap.set('v', '>', '>gv', { noremap = true, silent = true })
-vim.keymap.set('v', '<', '<gv', { noremap = true, silent = true })
-
--- toggle word wrap
-vim.keymap.set('n', '<leader>ww', ':set wrap!<CR>', { noremap = true, silent = true })
-
--- open the diagnostic message under the cursorline
-vim.keymap.set('n', "<leader>dd", "<cmd>lua vim.diagnostic.open_float()<CR>", { noremap = true, silent = true })
-
--- autocommands
-local augroup
-vim.api.nvim_create_augroup("UserConfig", {})
-
+-- Autocommands
 vim.api.nvim_create_autocmd("TextYankPost", {
-    desc = "Highlight when yanking text.",
-    group = augroup,
+    desc = "Highlight when yanking (copying) text.",
     callback = function()
-        vim.highlight.on_yank()
+        vim.hl.hl_op()
     end,
 })
 
 vim.api.nvim_create_autocmd("FileType", {
-    desc = "Conceal text like $\frac{1}{2}$ to ½ in latex.",
+    desc = "Conceal text like $\frac{1}{2}$ to ½ in TeX files.",
     pattern = "tex",
     callback = function()
         vim.opt_local.conceallevel = 2
     end,
 })
 
--- lazy
+-- Lazy
 require("config.lazy")
