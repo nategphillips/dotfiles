@@ -1,4 +1,8 @@
--- Basics
+-- init.lua
+--
+-- Sets native Neovim options and loads all externally required configuration files.
+
+--== Basics ==--
 vim.o.number = true         -- Enable line numbers.
 vim.o.relativenumber = true -- Enable relative line numbers.
 vim.o.cursorline = true     -- Highlight the line and line number the cursor is on.
@@ -10,11 +14,11 @@ vim.o.conceallevel = 0      -- Don't conceal text (default).
 vim.o.spell = true          -- Enable spell checking.
 vim.o.spelllang = "en_us"   -- Set spelling locale to the US.
 
--- Cursor
+--== Cursor ==--
 -- This is the same as the default option, just with blinking added in normal mode.
 vim.o.guicursor = "n-v-c-sm:block,i-ci-ve:ver25,r-cr-o:hor20,t-n:block-blinkon500-blinkoff500-TermCursor"
 
--- Diagnostics
+--== Diagnostics ==--
 vim.o.signcolumn = "auto"     -- Enable the sign column only when necessary (default).
 vim.diagnostic.config({
     virtual_text = true,      -- Enable virtual text popups for LSP warnings, etc.
@@ -31,11 +35,11 @@ vim.diagnostic.config({
     }
 })
 
--- Leader keys
+--== Leader keys ==--
 vim.g.mapleader = ' '      -- Set global leader key.
 vim.g.maplocalleader = ' ' -- Set local (to a buffer) leader key.
 
--- Indentation
+--== Indentation ==--
 vim.o.expandtab = true   -- Expand tabs to spaces.
 vim.o.tabstop = 4        -- Set width of tabs.
 vim.o.shiftwidth = 4     -- Number of spaces to use for autoindent.
@@ -44,19 +48,19 @@ vim.o.smartindent = true -- Smart autoindenting when starting a new line.
 vim.o.autoindent = true  -- Copy indent from current line when starting a new line (default).
 vim.o.list = true        -- Show <tab> and trailing spaces.
 
--- Search
+--== Search ==--
 vim.o.ignorecase = true -- Ignore case when searching.
 vim.o.smartcase = true  -- If search contains a capital, don't ignore case.
 
--- Visual
+--== Visual ==--
 vim.o.termguicolors = true -- Ensure 24-bit color in the TUI.
 vim.o.colorcolumn = "100"  -- Set a visual ruler at 100 characters.
 
--- Files
+--== Files ==--
 vim.o.undofile = true -- Enable persistent undo history for each file.
 vim.o.confirm = true  -- Confirm before exiting a file without saving.
 
--- Keymaps
+--== Keymaps ==--
 -- Exit terminal mode with the same keybind as entering.
 vim.keymap.set('t', "<C-/>", [[<C-\><C-n>:q<CR>]], { silent = true })
 -- Create a tmux and Windows Terminal compatible mode, since <C-/> gets interpreted as <C-_>.
@@ -68,8 +72,11 @@ vim.keymap.set('n', "<leader>ww", ":set wrap!<CR>", { silent = true })
 -- Open the diagnostic message under the cursorline.
 vim.keymap.set('n', "<leader>dd", "<cmd>lua vim.diagnostic.open_float()<CR>", { silent = true })
 
--- Autocommands
+--== Autocommands ==--
+local init_augroup = vim.api.nvim_create_augroup("InitAuGroup", { clear = true })
+
 vim.api.nvim_create_autocmd("TextYankPost", {
+    group = init_augroup,
     desc = "Highlight when yanking (copying) text.",
     callback = function()
         vim.hl.hl_op()
@@ -77,6 +84,7 @@ vim.api.nvim_create_autocmd("TextYankPost", {
 })
 
 vim.api.nvim_create_autocmd("FileType", {
+    group = init_augroup,
     desc = "Conceal text like $\frac{1}{2}$ to ½ in TeX files.",
     pattern = "tex",
     callback = function()
@@ -85,11 +93,17 @@ vim.api.nvim_create_autocmd("FileType", {
 })
 
 vim.api.nvim_create_autocmd("UIEnter", {
+    group = init_augroup,
     desc = "Sync clipboard between the OS and Neovim.",
     callback = function()
         vim.o.clipboard = "unnamedplus"
     end,
 })
 
--- Lazy
-require("config.lazy")
+--== Config files ==--
+require("config.pack")
+require("config.colorscheme")
+require("config.mini")
+require("config.lsp")
+require("config.treesitter")
+require("config.plugins")
