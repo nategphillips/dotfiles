@@ -25,10 +25,12 @@ vim.pack.add({
     "https://github.com/neovim/nvim-lspconfig",
     -- nvim-treesitter - Treesitter configurations and abstraction layer.
     "https://github.com/nvim-treesitter/nvim-treesitter",
-    -- mini.nvim - a suite of small, useful plugins.
-    "https://github.com/nvim-mini/mini.nvim",
     -- mason.nvim - a plugin manager for LSP servers, formatters, and linters.
     "https://github.com/mason-org/mason.nvim",
+    -- mason-lspconfig.nvim - an interface between `mason.nvim` and `nvim-lspconfig`.
+    "https://github.com/mason-org/mason-lspconfig.nvim",
+    -- mini.nvim - a suite of small, useful plugins.
+    "https://github.com/nvim-mini/mini.nvim",
     -- render-markdown.nvim - improve markdown viewing.
     "https://github.com/MeanderingProgrammer/render-markdown.nvim",
     -- vimtex - handles compilation for LaTeX files.

@@ -5,6 +5,22 @@
 --== mason.nvim ==--
 require("mason").setup()
 
+--== mason-lspconfig.nvim ==--
+local masonlsp = require("mason-lspconfig")
+masonlsp.setup({
+    ensure_installed = {
+        "lua_ls",
+        "ty",
+        -- Ruff is installed here linting highlights while editing, but it's also called from the
+        -- CLI via `conform.nvim`.
+        "ruff",
+        -- There's a huge memory leak with texlab for now, so don't use it.
+        -- - <https://github.com/latex-lsp/texlab/issues/1551>
+        -- - <https://github.com/neovim/neovim/issues/38968>
+        "ltex_plus",
+    }
+})
+
 --== nvim-lspconfig ==--
 vim.lsp.config("jetls", {
     cmd = {
