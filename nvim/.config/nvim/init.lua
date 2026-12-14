@@ -71,6 +71,12 @@ vim.keymap.set({ 'i', 'n', 'v' }, "<C-c>", "<Esc>")
 vim.keymap.set('n', "<leader>ww", ":set wrap!<CR>", { silent = true })
 -- Open the diagnostic message under the cursorline.
 vim.keymap.set('n', "<leader>dd", "<cmd>lua vim.diagnostic.open_float()<CR>", { silent = true })
+-- Clear multicursors with <Esc> instead of <C-l>, since <C-l> is used for `vim-tmux-navigator`.
+vim.keymap.set('n', "<Esc>", function()
+    local mc_ns = vim.api.nvim_create_namespace('nvim.multicursor')
+    vim.api.nvim_buf_clear_namespace(0, mc_ns, 0, -1)
+end, { silent = true })
+
 
 --== Autocommands ==--
 local init_augroup = vim.api.nvim_create_augroup("InitAuGroup", { clear = true })

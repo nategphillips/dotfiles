@@ -83,7 +83,13 @@ indentscope.setup({
 require("mini.move").setup()
 
 --== mini.notify ==--
-require("mini.notify").setup()
+local notify = require("mini.notify")
+notify.setup({
+    -- Disable since it pings every time something is updated in LaTeX, for instance.
+    lsp_progress = {
+        enable = false,
+    },
+})
 vim.keymap.set('n', "<leader>m", function() MiniNotify.show_history() end, { desc = "view [m]essage history" })
 
 --== mini.pick ==--
