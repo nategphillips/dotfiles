@@ -19,9 +19,9 @@ cursorword.setup({
     -- Remove delay from highlights.
     delay = 0,
 })
--- Highlight words instead of underlining them.
-vim.api.nvim_set_hl(0, "MiniCursorWord", { link = "Visual", underline = false })
-vim.api.nvim_set_hl(0, "MiniCursorWordCurrent", { link = "Visual", underline = false })
+-- Highlight words instead of underlining them, don't highlight the word under the cursor.
+vim.api.nvim_set_hl(0, "MiniCursorword", { link = "Visual", underline = false })
+vim.api.nvim_set_hl(0, "MiniCursorwordCurrent", {})
 
 --== mini.diff ==--
 local diff = require("mini.diff")
