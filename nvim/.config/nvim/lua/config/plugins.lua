@@ -54,7 +54,7 @@ local iron_view = require("iron.view")
 
 local function send_current_file()
     -- Reference relative path to allow calling files from a subdirectory like `src/`.
-    local file = vim.fn.expand("$:.")
+    local file = vim.fn.expand("%:.")
     iron_core.send(nil, { string.format('include("%s"); main()\n', file) })
 end
 

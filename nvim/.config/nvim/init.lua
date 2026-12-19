@@ -62,20 +62,20 @@ vim.o.confirm = true  -- Confirm before exiting a file without saving.
 
 --== Keymaps ==--
 -- Exit terminal mode with the same keybind as entering.
-vim.keymap.set('t', "<C-/>", [[<C-\><C-n>:q<CR>]], { silent = true })
+vim.keymap.set('t', "<C-/>", [[<C-\><C-n><cmd>q<CR>]])
 -- Create a tmux and Windows Terminal compatible mode, since <C-/> gets interpreted as <C-_>.
-vim.keymap.set('t', "<C-_>", [[<C-\><C-n>:q<CR>]], { silent = true })
+vim.keymap.set('t', "<C-_>", [[<C-\><C-n><cmd>q<CR>]])
 -- Remap <C-c> to trigger the InsertLeave command.
 vim.keymap.set({ 'i', 'n', 'v' }, "<C-c>", "<Esc>")
 -- Toggle word wrapping.
-vim.keymap.set('n', "<leader>ww", ":set wrap!<CR>", { silent = true })
+vim.keymap.set('n', "<leader>w", "<cmd>set wrap!<CR>", { desc = "toggle [w]rapping" })
 -- Open the diagnostic message under the cursorline.
-vim.keymap.set('n', "<leader>dd", "<cmd>lua vim.diagnostic.open_float()<CR>", { silent = true })
+vim.keymap.set('n', "<leader>d", vim.diagnostic.open_float, { desc = "show line [d]iagnostics" })
 -- Clear multicursors with <Esc> instead of <C-l>, since <C-l> is used for `vim-tmux-navigator`.
+local mc_ns = vim.api.nvim_create_namespace("nvim.multicursor")
 vim.keymap.set('n', "<Esc>", function()
-    local mc_ns = vim.api.nvim_create_namespace('nvim.multicursor')
     vim.api.nvim_buf_clear_namespace(0, mc_ns, 0, -1)
-end, { silent = true })
+end)
 
 
 --== Autocommands ==--

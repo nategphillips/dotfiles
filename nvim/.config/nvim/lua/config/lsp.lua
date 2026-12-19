@@ -23,26 +23,26 @@ masonlsp.setup({
 
 --== nvim-lspconfig ==--
 vim.lsp.config("jetls", {
-    cmd = {
-        "jetls",
-        "serve",
-    },
+    cmd = { "jetls", "serve" },
     filetypes = { "julia" },
     root_markers = { "Project.toml" },
 })
-vim.lsp.enable({ "lua_ls", "ty", "ruff", "texlab", "ltex_plus", "jetls" })
+vim.lsp.enable({ "lua_ls", "ty", "ruff", "ltex_plus", "jetls" })
 
 --== Autocommands ==--
 local lsp_augroup = vim.api.nvim_create_augroup("LspAuGroup", { clear = true })
 
 vim.api.nvim_create_autocmd("LspAttach", {
     group = lsp_augroup,
-    desc = "Implement keymaps for LSP once one has attached to the current buffer.",
-    callback = function()
-        vim.keymap.set('n', "gd", vim.lsp.buf.definition, { desc = "LSP [g]oto [d]efinition" })
-        vim.keymap.set('n', "gh", vim.lsp.buf.hover, { desc = "LSP [g]oto [h]over" })
-        vim.keymap.set('n', "gr", vim.lsp.buf.references, { desc = "LSP [g]oto [r]eferences" })
-        vim.keymap.set('n', "<leader>rn", vim.lsp.buf.rename, { desc = "LSP [r]e[n]ame" })
-        vim.keymap.set('n', "<leader>ca", vim.lsp.buf.code_action, { desc = "LSP [c]ode [a]ctions" })
+    desc = "Implement keymaps for the current buffer once LSP has attached.",
+    callback = function(ev)
+        local function map(lhs, rhs, desc)
+            vim.keymap.set("n", lhs, rhs, { buffer = ev.buf, desc = desc })
+        end
+        map("gd", vim.lsp.buf.definition, "LSP [g]oto [d]efinition")
+        map("gh", vim.lsp.buf.hover, "LSP [g]oto [h]over")
+        map("gr", vim.lsp.buf.references, "LSP [g]oto [r]eferences")
+        map("<leader>rn", vim.lsp.buf.rename, "LSP [r]e[n]ame")
+        map("<leader>ca", vim.lsp.buf.code_action, "LSP [c]ode [a]ctions")
     end,
 })

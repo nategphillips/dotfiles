@@ -22,7 +22,7 @@ end
 vim.api.nvim_create_user_command("InstallTSParsers",
     function()
         treesitter.install(parsers)
-        vim.notify("Treesitter parsers installed successfully.")
+        vim.notify("Installing Treesitter parsers...")
     end,
     { desc = "Install treesitter parsers." }
 )
@@ -33,10 +33,13 @@ local treesitter_augroup = vim.api.nvim_create_augroup("TreesitterAuGroup", { cl
 -- Taken (roughly) from <https://mhpark.me/posts/update-treesitter-main/>.
 vim.api.nvim_create_autocmd("FileType", {
     group = treesitter_augroup,
-    desc = "Enable Treesitter on all files which have installed parsers.",
+    desc = "Enable Treesitter when the requested parser is available.",
     pattern = vim.tbl_keys(patterns),
-    callback = function()
-        vim.treesitter.start()
+    callback = function(ev)
+        local lang = vim.treesitter.language.get_lang(ev.match)
+        if lang and vim.treesitter.language.add(lang) then
+            vim.treesitter.start(ev.buf, lang)
+        end
     end
 })
 
